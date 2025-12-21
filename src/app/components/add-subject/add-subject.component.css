@@ -1,56 +1,47 @@
-/* Gradient Background */
-body {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  font-family: Arial, sans-serif;
-  color: white;
-}
-
-/* Form Wrapper */
-.add-user-wrapper {
+/* Full page gradient background */
+.add-subject-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4a90e2, #14549e);
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  padding: 20px;
+  padding: 40px 15px;
 }
 
-/* Form Container */
-.container {
-  max-width: 700px;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 30px;
-  border-radius: 10px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+/* White form card */
+.form-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.6s ease-in-out;
 }
 
 /* Title */
 .form-title {
-  font-size: 2rem;
+  color: #14549e;
   font-weight: bold;
   margin-bottom: 20px;
 }
 
-/* Input Fields */
-.form-control,
-.form-select {
-  border-radius: 5px;
-  border: none;
+/* Input styling */
+.form-control {
+  border-radius: 8px;
   padding: 10px;
-  font-size: 1rem;
+  font-size: 15px;
 }
 
-/* Submit Button */
-.btn-primary {
-  background: #ff9800;
-  border: none;
-  padding: 10px 20px;
-  font-size: 1rem;
-  border-radius: 5px;
-  transition: 0.3s;
-  margin-top: 20px;
+/* Button styling */
+.submit-btn {
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
 }
 
-.btn-primary:hover {
-  background: #e68900;
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }

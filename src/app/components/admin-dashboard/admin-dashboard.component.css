@@ -1,46 +1,64 @@
-/* Full-page gradient background */
-body, html {
-  height: 100%;
-  margin: 0;
-  background: linear-gradient(135deg, #1e3c72, #2a5298, #4a90e2); /* Smooth blue gradient */
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Wrapper to center content */
+/* Full background gradient */
 .dashboard-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4a90e2, #14549e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Center card container */
+.dashboard-card {
+  background: #ffffff;
+  max-width: 900px;
   width: 100%;
-  padding: 50px 15px;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.7s ease-in-out;
 }
 
-/* Heading Styling */
+/* Title Styling */
 .dashboard-title {
-  font-size: 2.5rem;
+  font-size: 32px;
   font-weight: bold;
-  margin-bottom: 10px;
+  color: #14549e;
+  margin-bottom: 15px;
 }
 
-/* Paragraph Styling */
+/* Description paragraph */
 .dashboard-description {
-  font-size: 1.2rem;
-  max-width: 800px;
-  margin: 0 auto 30px;
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 30px;
   line-height: 1.6;
 }
 
-/* Image Container */
+/* Image Styling */
 .image-container {
-  width: 100%;
-  max-width: 1200px;
-  margin: auto;
+  margin-top: 20px;
 }
 
-.image-container img {
+.dashboard-image {
   width: 100%;
-  height: auto;
-  max-height: 500px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.dashboard-image:hover {
+  transform: scale(1.03);
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

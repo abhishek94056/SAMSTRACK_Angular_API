@@ -9,8 +9,17 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class EditSubjectComponent {
 updateSubject() {
-throw new Error('Method not implemented.');
+  this.subjectService.updateSubject(this.subject).subscribe(
+    (res) => {
+      alert("Subject updated successfully!");
+    },
+    (err) => {
+      console.error(err);
+      alert("Update failed!");
+    }
+  );
 }
+
 
   subject: any;
 

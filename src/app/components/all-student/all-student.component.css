@@ -1,65 +1,64 @@
-body {
-  background: linear-gradient(135deg, #6a11cb, #2575fc);
+/* Full-page modern gradient background */
+.students-wrapper {
   min-height: 100vh;
+  background: linear-gradient(135deg, #4a90e2, #14549e);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding: 40px 20px;
 }
 
-.table-container {
-  width: 90%;
+/* Card container */
+.table-card {
+  background: #ffffff;
+  width: 100%;
   max-width: 900px;
-  margin: auto;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  overflow: hidden;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.6s ease-in-out;
 }
 
-h2 {
-  text-align: center;
-  margin-bottom: 15px;
+/* Title style */
+.page-title {
   font-weight: bold;
-  color: #333;
+  margin-bottom: 20px;
+  color: #14549e;
 }
 
-.table {
-  border-radius: 8px;
-  overflow: hidden;
+/* Table styling */
+.modern-table th,
+.modern-table td {
+  vertical-align: middle;
+  font-size: 15px;
 }
 
-.table thead {
-  background: #2575fc;
-  color: white;
+/* Row hover animation */
+.modern-table tbody tr:hover {
+  background-color: #eef7ff;
+  transform: scale(1.01);
+  transition: 0.2s ease-in-out;
 }
 
-.table tbody tr:hover {
-  background: rgba(0, 0, 0, 0.05);
-  transition: 0.3s;
-}
-
-th, td {
-  vertical-align: middle !important;
-  text-align: center !important;
-}
-
-.btn-info {
-  background: #17a2b8;
+/* Button formatting */
+.btn-success {
+  background-color: #2a9d8f;
   border: none;
-  transition: 0.3s;
-}
-
-.btn-info:hover {
-  background: #138496;
 }
 
 .btn-danger {
-  background: #dc3545;
+  background-color: #e63946;
   border: none;
-  transition: 0.3s;
 }
 
-.btn-danger:hover {
-  background: #c82333;
+/* Fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

@@ -10,7 +10,7 @@ export class HidePasswordPipe implements PipeTransform {
     let inputSize = input.length;
     let output = '';
     for (let i = 0; i < inputSize; i++) {
-      output = output + "*"
+      output = output + "*"    //password store in ****
     }
     return output;
   }

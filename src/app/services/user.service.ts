@@ -10,7 +10,7 @@ export class UserService {
   constructor(private http: HttpClient) { }
 
   login(user: any): Observable<any> {
-    const apiUrl = "http://localhost:8080/user/login-user";
+    const apiUrl = "http://localhost:8080/user/login";
 
     return this.http.post(apiUrl, user);
   }
@@ -23,7 +23,7 @@ export class UserService {
 
 
   registerUser(user: any): Observable<any> {
-    const apiUrl = "http://localhost:8080/user/register-user";
+    const apiUrl = "http://localhost:8080/user/register";
 
     return this.http.post(apiUrl, user, { 'responseType': 'text' });
 
@@ -31,34 +31,34 @@ export class UserService {
 
 
   getAllUser(): Observable<any> {
-    const apiUrl = "http://localhost:8080/user/get-all-user";
+    const apiUrl = "http://localhost:8080/user/all";
     return this.http.get(apiUrl);
   }
 
   getAllAdmins(): Observable<any> {
-    const apiUrl = "http://localhost:8080/user/get-all-admin";
+    const apiUrl = "http://localhost:8080/user/admin/all";
     return this.http.get(apiUrl);
   }
 
   getAllFaculty(): Observable<any> {
-    const apiUrl = "http://localhost:8080/user/get-all-faculty";
+    const apiUrl = "http://localhost:8080/user/faculty/all";
     return this.http.get(apiUrl);
   }
 
   deleteUser(username: string): Observable<any> {
-    const apiUrl = `http://localhost:8080/user/delete-user-by-username?username=${username}`;
+    const apiUrl = `http://localhost:8080/user/${username}`;
     return this.http.delete(apiUrl, { 'responseType': 'text' })
   }
 
   getUserByUsername(username: string): Observable<any> {
-    const apiUrl = `http://localhost:8080/user/get-user-by-username/${username}`;
+    const apiUrl = `http://localhost:8080/user/${username}`;
 
     return this.http.get(apiUrl);
   }
 
 
   updateUser(user: any): Observable<any> {
-    const apiUrl = "http://localhost:8080/user/update-user";
+    const apiUrl = "http://localhost:8080/user/update";
     return this.http.put(apiUrl, user)
   }
 

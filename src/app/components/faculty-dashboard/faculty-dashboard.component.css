@@ -1,43 +1,58 @@
-/* Apply Gradient Background */
-body {
-  background: linear-gradient(135deg, #6a11cb, #2575fc);
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-/* Dashboard Wrapper */
+/* Full background gradient */
 .dashboard-wrapper {
-  padding: 10px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  padding: 40px 20px;
 }
 
-/* Heading Styling */
+/* Center card */
+.dashboard-card {
+  background: #ffffff;
+  max-width: 900px;
+  width: 100%;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Title */
 .dashboard-title {
-  font-size: 2.5rem;
+  font-size: 32px;
   font-weight: bold;
-  margin-bottom: 20px;
+  color: #2575fc;
+  margin-bottom: 15px;
 }
 
-/* Paragraph Styling */
+/* Description */
 .dashboard-description {
-  font-size: 1.2rem;
-  max-width: 800px;
-  margin: 0 auto 30px;
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 30px;
   line-height: 1.6;
 }
 
-/* Full-Width Image Styling */
+/* Image styling */
 .image-container {
-  display: flex;
-  justify-content: center;
+  margin-top: 20px;
 }
 
-.image-container img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+.dashboard-image {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.dashboard-image:hover {
+  transform: scale(1.03);
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

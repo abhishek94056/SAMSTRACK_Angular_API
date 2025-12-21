@@ -1,57 +1,97 @@
-html, body {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  font-family: Arial, sans-serif;
+/* Background container */
+.attendance-wrapper {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #4a90e2, #14549e);
 }
-.container {
-  margin-top: 20px;
-  background: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+
+/* Card styling */
+.attendance-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 1200px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.6s ease-in-out;
 }
-.form-label {
+
+/* Title */
+.page-title {
+  color: #14549e;
   font-weight: bold;
-}
-.table {
-  margin-top: 20px;
-}
-.table th {
-  background-color: #343a40 !important;
-  color: white;
-  text-align: center;
-}
-.table td {
-  text-align: center;
-}
-select, input[type="date"] {
-  border-radius: 5px;
-  border: 1px solid #ced4da;
-  padding: 8px;
+  margin-bottom: 30px;
 }
 
+/* Label spacing */
+.form-label {
+  font-weight: 600;
+}
 
+/* Table styling */
+.modern-table th,
+.modern-table td {
+  vertical-align: middle;
+  font-size: 15px;
+}
+
+.modern-table thead th {
+  text-align: center;
+}
+
+.modern-table tbody tr:hover {
+  background-color: #eef7ff;
+  transform: scale(1.01);
+  transition: 0.2s ease-in-out;
+}
+
+/* Buttons */
+.btn-info {
+  background-color: #219ebc;
+  border: none;
+}
+
+.btn-info:hover {
+  background-color: #197b94;
+}
+
+.btn-success {
+  background-color: #2a9d8f;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #14549e;
+  border: none;
+}
+
+/* Modal overlay */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(5px);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1050;
+  animation: fadeIn 0.4s ease;
 }
 
-.modal-content {
-  background: white;
+/* Modal box */
+.modal-box {
+  background: #fff;
+  width: 450px;
   padding: 20px;
-  border-radius: 10px;
-  width: 50%;
-  max-width: 600px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
 }
 
+/* Modal header */
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -60,19 +100,34 @@ select, input[type="date"] {
   padding-bottom: 10px;
 }
 
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
+.modal-header h5 {
+  font-weight: bold;
+  margin: 0;
 }
 
+.close-btn {
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}
+
+.close-btn:hover {
+  color: #e63946;
+}
+
+/* Student card */
 .student-card {
   background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 10px;
-  text-align: center;
-  font-weight: bold;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }

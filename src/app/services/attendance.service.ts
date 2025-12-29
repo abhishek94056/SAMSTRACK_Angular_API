@@ -29,4 +29,15 @@ export class AttendanceService {
     const apiUrl = `http://localhost:8080/attendance/take`;
     return this.http.post(apiUrl, data);
   }
+
+  downloadAttendancePdf(user: string, subjectId: number, date: string) {
+  const url =
+    `http://localhost:8080/attendance/report/pdf` +
+    `?faculty=${user}&subjectId=${subjectId}&date=${date}`;
+
+  return this.http.get(url, {
+    responseType: 'blob'   // 👈 VERY IMPORTANT
+  });
+}
+
 }

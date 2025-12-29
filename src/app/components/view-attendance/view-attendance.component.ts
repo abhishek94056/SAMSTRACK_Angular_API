@@ -69,4 +69,29 @@ export class ViewAttendanceComponent implements OnInit {
       }
     })
   }
+
+  downloadPdf() {
+
+  if (!this.selectedUser || !this.selectedSubject || !this.selectedDate) {
+    alert("Please select Faculty, Subject and Date");
+    return;
+  }
+
+  this.attendanceService
+    .downloadAttendancePdf(
+      this.selectedUser,
+      this.selectedSubject,
+      this.selectedDate
+    )
+    .subscribe((blob: Blob) => {
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'attendance-report.pdf';
+      a.click();
+
+      window.URL.revokeObjectURL(url);
+    });
+}
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
 import { AttendanceService } from 'src/app/services/attendance.service';
 import { SubjectService } from 'src/app/services/subject.service';
 import { UserService } from 'src/app/services/user.service';
@@ -9,6 +10,7 @@ import { UserService } from 'src/app/services/user.service';
   styleUrls: ['./view-all-attendance.component.css']
 })
 export class ViewAllAttendanceComponent implements OnInit {
+  http: any;
 
   constructor(
     private subjectService: SubjectService,
@@ -82,4 +84,30 @@ export class ViewAllAttendanceComponent implements OnInit {
       }
     })
   }
+
+  downloadPdf() {
+
+  if (!this.selectedUser || !this.selectedSubject || !this.selectedDate) {
+    alert("Please select Faculty, Subject and Date");
+    return;
+  }
+
+  this.attendanceService
+    .downloadAttendancePdf(
+      this.selectedUser,
+      this.selectedSubject,
+      this.selectedDate
+    )
+    .subscribe((blob: Blob) => {
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'attendance-report.pdf';
+      a.click();
+
+      window.URL.revokeObjectURL(url);
+    });
+}
+
 }
